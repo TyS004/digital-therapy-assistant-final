@@ -1,0 +1,181 @@
+# Digital Therapy Assistant
+
+An AI-powered digital therapy platform designed to support Cognitive Behavioral Therapy (CBT) workflows and workplace burnout recovery. Built with Java, Spring Boot, Next.js, and Anthropic Claude, the application combines Retrieval-Augmented Generation (RAG), vector search, and AI integrations to provide contextual assistance.
+
+## Overview
+
+The Digital Therapy Assistant is a full-stack application that integrates generative AI with backend services to support therapy-related workflows.
+
+The backend uses Spring Boot to manage application services, authentication, data persistence, and AI integrations. The frontend provides a web-based interface built with Next.js and React.
+
+The project explores how large language models, retrieval-based architectures, and external tool integrations can work together in a practical application.
+
+## Tech Stack
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+### Backend
+- Java 21
+- Spring Boot
+- Spring Security
+- Spring Data JPA
+- JWT Authentication
+- Maven
+
+### AI & Machine Learning
+- Anthropic Claude API
+- Spring AI
+- Retrieval-Augmented Generation (RAG)
+- Vector Search
+- Local Transformer Embeddings
+- Model Context Protocol (MCP)
+
+### Database & Infrastructure
+- H2 Database
+- Docker
+- Docker Compose
+- Terraform
+- GitHub Actions
+- AWS
+
+### API & Testing
+- REST APIs
+- OpenAPI / Swagger
+- JUnit
+- JaCoCo
+
+## Key Technical Components
+
+### Retrieval-Augmented Generation (RAG)
+Implements a retrieval-based AI architecture that combines relevant contextual information with language model responses.
+
+### AI Integration
+Integrates Anthropic Claude through Spring AI to support AI-powered application functionality.
+
+### Vector Search & Embeddings
+Uses vector-based retrieval and local transformer embeddings to support semantic information retrieval.
+
+### Backend Security
+Uses Spring Security and JSON Web Tokens (JWT) to implement authentication and secure backend access.
+
+### Model Context Protocol (MCP)
+Integrates an MCP server to support communication between AI functionality and external tools.
+
+### Full-Stack Architecture
+Separates the Next.js frontend from the Java Spring Boot backend, allowing independent development of the user interface and backend services.
+
+### Containerization & Deployment
+Uses Docker and Docker Compose to package and run application services. Terraform configuration is included for infrastructure management.
+
+## Project Structure
+
+```text
+digital-therapy-assistant-final/
+│
+├── frontend/              # Next.js frontend
+│
+├── src/                   # Spring Boot backend
+│
+├── data/                  # Application data
+│
+├── deploy/
+│   └── terraform/         # Infrastructure configuration
+│
+├── docs/                  # Project documentation
+│
+├── .github/
+│   └── workflows/         # CI/CD workflows
+│
+├── Dockerfile
+├── docker-compose.yml
+├── pom.xml
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Java 21
+- Maven
+- Node.js and npm
+- Docker and Docker Compose
+- Anthropic API key
+
+### Configuration
+
+The application requires environment variables for sensitive configuration.
+
+Configure the following values before running the backend:
+
+```env
+ANTHROPIC_API_KEY=your_anthropic_api_key
+JWT_SECRET=your_jwt_secret
+```
+
+Do not commit API keys, JWT secrets, or other credentials to the repository.
+
+### Running with Docker
+
+1. Configure the required environment variables in your local Docker Compose configuration.
+2. Build and start the application:
+
+```bash
+docker compose up --build
+```
+
+3. Access the application:
+
+| Service | Address |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend | http://localhost:8080 |
+| API Documentation | http://localhost:8080/swagger-ui/index.html |
+| Health Check | http://localhost:8080/actuator/health |
+
+### Running Locally
+
+**Backend**
+
+```bash
+./mvnw spring-boot:run
+```
+
+**Frontend**
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend runs on port 3000 and the backend runs on port 8080.
+
+## API Documentation
+
+The backend includes OpenAPI / Swagger integration for exploring and testing available API endpoints.
+
+Once the backend is running, visit:
+
+http://localhost:8080/swagger-ui/index.html
+
+## Engineering Focus
+
+This project demonstrates experience with:
+
+- Full-stack application development
+- Java and Spring Boot backend architecture
+- REST API development
+- Authentication and application security
+- Retrieval-Augmented Generation
+- Large language model integration
+- Vector search and embeddings
+- MCP server integration
+- Relational database persistence
+- Docker-based application deployment
+- Infrastructure-as-code concepts
+- Automated testing and CI/CD
