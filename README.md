@@ -110,14 +110,3 @@ The backend includes OpenAPI / Swagger documentation.
 Once the backend is running, access:
 
 `http://localhost:8080/swagger-ui/index.html`
-
-## What I Learned
-
-- Designing full-stack applications using Java and React.
-- Implementing REST APIs and backend authentication.
-- Integrating large language models into software applications.
-- Building Retrieval-Augmented Generation pipelines.
-- Working with vector databases and embeddings.
-- Implementing CI/CD workflows.
-- Containerizing applications with Docker.
-- Exploring MCP integrations for AI-powered applications.
