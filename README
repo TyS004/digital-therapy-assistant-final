@@ -1,95 +1,61 @@
 # Digital Therapy Assistant
 
-An AI-powered digital therapy platform designed to support Cognitive Behavioral Therapy (CBT) workflows and workplace burnout recovery. Built with Java, Spring Boot, Next.js, and Anthropic Claude, the application combines Retrieval-Augmented Generation (RAG), vector search, and AI integrations to provide contextual assistance.
+An AI-powered full-stack therapy assistant designed to support therapists through contextual AI feedback, Retrieval-Augmented Generation (RAG), and intelligent integrations.
+
+Built using Java, Spring Boot, Next.js, React, and Anthropic Claude.
 
 ## Overview
 
-The Digital Therapy Assistant is a full-stack application that integrates generative AI with backend services to support therapy-related workflows.
+Digital Therapy Assistant combines modern web development with generative AI to create an application that supports therapy-related workflows.
 
-The backend uses Spring Boot to manage application services, authentication, data persistence, and AI integrations. The frontend provides a web-based interface built with Next.js and React.
+The application uses a Java Spring Boot backend to handle authentication, data persistence, API endpoints, and AI integrations, while a Next.js frontend provides the user interface.
 
-The project explores how large language models, retrieval-based architectures, and external tool integrations can work together in a practical application.
+## Features
+
+- **AI Integration:** Integrates Anthropic Claude to generate contextual AI responses.
+- **RAG Architecture:** Uses Retrieval-Augmented Generation to provide responses informed by retrieved context.
+- **Vector Search:** Supports semantic information retrieval using vector embeddings.
+- **Authentication:** Implements Spring Security and JWT-based authentication.
+- **MCP Integration:** Uses the Model Context Protocol to connect AI functionality with external tools.
+- **Full-Stack Architecture:** Separates the Next.js frontend and Spring Boot backend.
+- **CI/CD:** Includes GitHub Actions workflows for automated development and testing.
+- **Containerization:** Uses Docker and Docker Compose for application deployment.
 
 ## Tech Stack
 
-### Frontend
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
+| Category | Technologies |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Backend | Java 21, Spring Boot |
+| Security | Spring Security, JWT |
+| AI | Anthropic Claude, Spring AI, RAG |
+| Database | H2, Spring Data JPA |
+| Infrastructure | Docker, Terraform, AWS |
+| Testing | JUnit, JaCoCo |
+| API | REST, OpenAPI / Swagger |
 
-### Backend
-- Java 21
-- Spring Boot
-- Spring Security
-- Spring Data JPA
-- JWT Authentication
-- Maven
+## Architecture
 
-### AI & Machine Learning
-- Anthropic Claude API
-- Spring AI
-- Retrieval-Augmented Generation (RAG)
-- Vector Search
-- Local Transformer Embeddings
-- Model Context Protocol (MCP)
+The application follows a full-stack architecture:
 
-### Database & Infrastructure
-- H2 Database
-- Docker
-- Docker Compose
-- Terraform
-- GitHub Actions
-- AWS
-
-### API & Testing
-- REST APIs
-- OpenAPI / Swagger
-- JUnit
-- JaCoCo
-
-## Key Technical Components
-
-### Retrieval-Augmented Generation (RAG)
-Implements a retrieval-based AI architecture that combines relevant contextual information with language model responses.
-
-### AI Integration
-Integrates Anthropic Claude through Spring AI to support AI-powered application functionality.
-
-### Vector Search & Embeddings
-Uses vector-based retrieval and local transformer embeddings to support semantic information retrieval.
-
-### Backend Security
-Uses Spring Security and JSON Web Tokens (JWT) to implement authentication and secure backend access.
-
-### Model Context Protocol (MCP)
-Integrates an MCP server to support communication between AI functionality and external tools.
-
-### Full-Stack Architecture
-Separates the Next.js frontend from the Java Spring Boot backend, allowing independent development of the user interface and backend services.
-
-### Containerization & Deployment
-Uses Docker and Docker Compose to package and run application services. Terraform configuration is included for infrastructure management.
+- **Frontend:** Next.js and React handle the user interface.
+- **Backend:** Spring Boot manages application logic and REST APIs.
+- **AI Layer:** Claude and RAG provide contextual AI functionality.
+- **Database:** Spring Data JPA manages persistent application data.
+- **Infrastructure:** Docker and Terraform support deployment and infrastructure management.
 
 ## Project Structure
 
 ```text
 digital-therapy-assistant-final/
-│
-├── frontend/              # Next.js frontend
-│
-├── src/                   # Spring Boot backend
-│
-├── data/                  # Application data
-│
+├── frontend/
+├── src/
+├── data/
 ├── deploy/
-│   └── terraform/         # Infrastructure configuration
-│
-├── docs/                  # Project documentation
-│
+│   └── terraform/
+├── docs/
 ├── .github/
-│   └── workflows/         # CI/CD workflows
-│
+│   └── workflows/
 ├── Dockerfile
 ├── docker-compose.yml
 ├── pom.xml
@@ -101,51 +67,35 @@ digital-therapy-assistant-final/
 ### Prerequisites
 
 - Java 21
-- Maven
 - Node.js and npm
-- Docker and Docker Compose
-- Anthropic API key
+- Maven
+- Docker
+- Anthropic API Key
 
-### Configuration
+### Environment Variables
 
-The application requires environment variables for sensitive configuration.
-
-Configure the following values before running the backend:
+Configure the required environment variables:
 
 ```env
-ANTHROPIC_API_KEY=your_anthropic_api_key
+ANTHROPIC_API_KEY=your_api_key
 JWT_SECRET=your_jwt_secret
 ```
 
-Do not commit API keys, JWT secrets, or other credentials to the repository.
+Never commit secrets or API keys to GitHub.
 
-### Running with Docker
-
-1. Configure the required environment variables in your local Docker Compose configuration.
-2. Build and start the application:
+### Run with Docker
 
 ```bash
 docker compose up --build
 ```
 
-3. Access the application:
-
-| Service | Address |
-|---|---|
-| Frontend | http://localhost:3000 |
-| Backend | http://localhost:8080 |
-| API Documentation | http://localhost:8080/swagger-ui/index.html |
-| Health Check | http://localhost:8080/actuator/health |
-
-### Running Locally
-
-**Backend**
+### Run Backend Locally
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-**Frontend**
+### Run Frontend Locally
 
 ```bash
 cd frontend
@@ -153,29 +103,21 @@ npm install
 npm run dev
 ```
 
-The frontend runs on port 3000 and the backend runs on port 8080.
-
 ## API Documentation
 
-The backend includes OpenAPI / Swagger integration for exploring and testing available API endpoints.
+The backend includes OpenAPI / Swagger documentation.
 
-Once the backend is running, visit:
+Once the backend is running, access:
 
-http://localhost:8080/swagger-ui/index.html
+`http://localhost:8080/swagger-ui/index.html`
 
-## Engineering Focus
+## What I Learned
 
-This project demonstrates experience with:
-
-- Full-stack application development
-- Java and Spring Boot backend architecture
-- REST API development
-- Authentication and application security
-- Retrieval-Augmented Generation
-- Large language model integration
-- Vector search and embeddings
-- MCP server integration
-- Relational database persistence
-- Docker-based application deployment
-- Infrastructure-as-code concepts
-- Automated testing and CI/CD
+- Designing full-stack applications using Java and React.
+- Implementing REST APIs and backend authentication.
+- Integrating large language models into software applications.
+- Building Retrieval-Augmented Generation pipelines.
+- Working with vector databases and embeddings.
+- Implementing CI/CD workflows.
+- Containerizing applications with Docker.
+- Exploring MCP integrations for AI-powered applications.
